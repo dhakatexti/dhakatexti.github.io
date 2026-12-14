@@ -1,360 +1,153 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dhaka Tex Trade International</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-deep: #06142B;
-      --bg-navy: #091E3E;
-      --bg-card: #102F5C;
-      --bg-card-hover: #143A72;
-      --white: #FFFFFF;
-      --ice: #E6EEF8;
-      --border-soft: rgba(255, 255, 255, 0.22);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-navy);
-      color: var(--white);
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
+      background-color: #091E3E;
+      color: #FFFFFF;
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
     }
-
-    a {
-      color: inherit;
+    header {
+      background-color: #06142B;
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .brand span {
+      font-size: 22px;
+      font-weight: bold;
+      color: #FFFFFF;
+    }
+    .btn-white {
+      display: inline-block;
+      background-color: #FFFFFF;
+      color: #06142B;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 13px;
       text-decoration: none;
     }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .container-box {
-      max-width: 1240px;
+    .container {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 32px 20px 60px;
     }
-
-    /* Single Clean Top Bar */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(6, 20, 43, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .header-inner {
+    .top-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      min-height: 76px;
-      gap: 16px;
+      align-items: center;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
     }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-logo-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: var(--white);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .brand-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .brand-only-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.02em;
-      line-height: 1.15;
-    }
-
-    @media (min-width: 640px) {
-      .brand-only-title {
-        font-size: 27px;
-      }
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* White Buttons */
-    .btn-white {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 18px;
-      border-radius: 9999px;
-      background-color: var(--white);
-      color: var(--bg-deep);
-      font-weight: 700;
-      font-size: 13px;
-      border: 1px solid var(--white);
-      cursor: pointer;
-      transition: transform 0.16s ease, background-color 0.16s ease;
-    }
-
-    .btn-white:hover {
-      background-color: var(--ice);
-      transform: translateY(-1px);
-    }
-
-    /* Search & Toolbar */
-    .catalog-section {
-      padding: 36px 0 64px;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 26px;
-    }
-
-    .section-heading {
-      margin: 0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 30px;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .search-box {
-      width: 100%;
-      max-width: 300px;
-      padding: 10px 16px;
-      border-radius: 9999px;
-      background: var(--bg-deep);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: var(--white);
+    .search-input {
+      padding: 9px 16px;
+      border-radius: 25px;
+      border: 1px solid #FFFFFF;
+      background: #06142B;
+      color: #FFFFFF;
       font-size: 14px;
-      font-family: inherit;
+      width: 260px;
     }
-
-    .search-box::placeholder {
-      color: rgba(255, 255, 255, 0.6);
-    }
-
-    .search-box:focus {
-      outline: none;
-      border-color: var(--white);
-    }
-
-    /* Clean Product Card Grid */
-    #productGrid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
     }
-
     .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 18px;
+      background-color: #102F5C;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px;
       padding: 14px;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
-
-    .card:hover {
-      transform: translateY(-4px);
-      background-color: var(--bg-card-hover);
-      border-color: rgba(255, 255, 255, 0.65);
-    }
-
-    .card-img-wrap {
-      width: 100%;
-      height: 195px;
-      background-color: var(--white);
-      border-radius: 13px;
-      padding: 12px;
+    .card-img {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      height: 185px;
+      padding: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      margin-bottom: 12px;
     }
-
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
+    .card-img img {
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
-      transition: transform 0.25s ease;
     }
-
-    .card:hover .card-img-wrap img {
-      transform: scale(1.04);
-    }
-
-    .card-title {
-      margin: 0;
-      padding: 2px 4px 4px;
-      color: var(--white);
+    .card p {
+      color: #FFFFFF;
+      font-weight: bold;
       font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
     }
-
-    /* Image Lightbox Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(6, 20, 43, 0.88);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    footer {
+      background-color: #06142B;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding: 24px 20px;
     }
-
-    .modal-backdrop.is-open {
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
-    }
-
-    .modal-box {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 22px;
-      max-width: 520px;
-      width: 100%;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
-    }
-
-    .modal-img-wrap {
-      background: var(--white);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      max-height: 360px;
-    }
-
-    .modal-img-wrap img {
-      max-height: 320px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    /* Footer */
-    .site-footer {
-      background-color: var(--bg-deep);
-      color: var(--white);
-      padding: 28px 0;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .footer-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       font-size: 13px;
-      color: var(--white);
+      color: #FFFFFF;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Header: Left side only Logo (dtti.png) + "Dhaka Tex Trade International" -->
-  <header class="site-header">
-    <div class="container-box header-inner">
-      <a href="#top" class="brand-left" aria-label="Dhaka Tex Trade International">
-        <span class="brand-logo-box">
-          <img src="dtti.png" alt="Dhaka Tex Trade International Logo" />
-        </span>
-        <span class="brand-only-title">Dhaka Tex Trade International</span>
-      </a>
-
-      <div class="header-actions">
-        <a href="#products" class="btn-white">Products (<span id="productCount">27</span>)</a>
-      </div>
-    </div>
+  <header>
+    <a href="#" class="brand">
+      <img src="dtti.png" alt="Logo">
+      <span>Dhaka Tex Trade International</span>
+    </a>
+    <a href="#productGrid" class="btn-white">Products (27)</a>
   </header>
 
-  <!-- Main Product Showcase -->
-  <main id="top" class="catalog-section">
-    <div id="products" class="container-box">
-      <div class="toolbar">
-        <h1 class="section-heading">Product Catalog</h1>
-        <input id="searchInput" type="search" placeholder="Search product..." class="search-box" aria-label="Search products" />
-      </div>
-
-      <div id="productGrid"></div>
+  <div class="container">
+    <div class="top-bar">
+      <h2>Product Catalog</h2>
+      <input type="text" id="searchBox" class="search-input" placeholder="Search product...">
     </div>
-  </main>
-
-  <!-- Lightbox Modal for Viewing Product Image -->
-  <div id="imageModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <div class="modal-img-wrap">
-        <img id="modalImg" src="" alt="" />
-      </div>
-      <h2 id="modalTitle" style="margin:0 0 16px;font-size:20px;color:#FFFFFF"></h2>
-      <button id="closeModalBtn" type="button" class="btn-white">Close</button>
-    </div>
+    <div id="productGrid" class="grid"></div>
   </div>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container-box footer-bottom">
-      <p style="margin:0;color:#FFFFFF">© <span id="year"></span> Dhaka Tex Trade International. All rights reserved.</p>
-      <p style="margin:0;color:#FFFFFF">
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 Dhaka Tex Trade International. All rights reserved.</p>
+      <p>
         Designed by
-        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" class="btn-white" style="padding:5px 14px;margin-left:6px">
+        <a href="https://www.facebook.com/nawvo" target="_blank" class="btn-white" style="margin-left:6px;padding:5px 14px;">
           Md. Liton Shikder
         </a>
       </p>
@@ -362,9 +155,7 @@
   </footer>
 
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const products = [
+    var products = [
       ["Elastic Thread", "Elastic Thread.png"],
       ["Flat Drawstring a", "Flat Drawstring a.png"],
       ["Flat Drawstring b", "Flat Drawstring b.png"],
@@ -394,61 +185,48 @@
       ["Rexin Duct Tape", "Rexin Duch Tape.png"]
     ];
 
-    const grid = document.getElementById("productGrid");
-    const countEl = document.getElementById("productCount");
-    const searchInput = document.getElementById("searchInput");
-    const modal = document.getElementById("imageModal");
-    const modalImg = document.getElementById("modalImg");
-    const modalTitle = document.getElementById("modalTitle");
-    const closeModalBtn = document.getElementById("closeModalBtn");
+    var grid = document.getElementById("productGrid");
+    var searchBox = document.getElementById("searchBox");
 
-    function renderProducts(list) {
+    function showProducts(items) {
       grid.innerHTML = "";
-      countEl.textContent = list.length;
+      for (var i = 0; i < items.length; i++) {
+        var name = items[i][0];
+        var file = items[i][1];
 
-      list.forEach(([name, file]) => {
-        const card = document.createElement("div");
+        var card = document.createElement("div");
         card.className = "card";
 
-        const imgWrap = document.createElement("div");
-        imgWrap.className = "card-img-wrap";
+        var imgBox = document.createElement("div");
+        imgBox.className = "card-img";
 
-        const img = document.createElement("img");
-        img.src = encodeURI(file);
+        var img = document.createElement("img");
+        img.src = file;
         img.alt = name;
-        img.loading = "lazy";
 
-        const title = document.createElement("p");
-        title.className = "card-title";
-        title.textContent = name;
+        var label = document.createElement("p");
+        label.textContent = name;
 
-        imgWrap.appendChild(img);
-        card.appendChild(imgWrap);
-        card.appendChild(title);
-
-        card.addEventListener("click", () => {
-          modalImg.src = encodeURI(file);
-          modalImg.alt = name;
-          modalTitle.textContent = name;
-          modal.classList.add("is-open");
-        });
-
+        imgBox.appendChild(img);
+        card.appendChild(imgBox);
+        card.appendChild(label);
         grid.appendChild(card);
-      });
+      }
     }
 
-    searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      const filtered = products.filter(([name]) => name.toLowerCase().includes(q));
-      renderProducts(filtered);
+    searchBox.addEventListener("input", function () {
+      var q = searchBox.value.toLowerCase();
+      var filtered = [];
+      for (var i = 0; i < products.length; i++) {
+        if (products[i][0].toLowerCase().indexOf(q) !== -1) {
+          filtered.push(products[i]);
+        }
+      }
+      showProducts(filtered);
     });
 
-    closeModalBtn.addEventListener("click", () => modal.classList.remove("is-open"));
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("is-open");
-    });
-
-    renderProducts(products);
+    showProducts(products);
   </script>
+
 </body>
 </html>
