@@ -125,4 +125,226 @@
       padding: 9px 18px;
       border-radius: 9999px;
       background-color: var(--white);
-      color: var(--bg-deep
+      color: var(--bg-deep);
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--white);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-white:hover {
+      background-color: var(--ice);
+      transform: translateY(-1px);
+    }
+
+    .btn-white-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 9999px;
+      background-color: var(--bg-elevated);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-white-outline:hover {
+      background-color: var(--white);
+      color: var(--bg-deep);
+    }
+
+    .highlight-white {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .section-pad {
+      padding: 60px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-mid);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* Product Grid & Cards */
+    #productGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: contain;
+      background-color: var(--bg-deep);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .card-title {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .site-footer {
+      background-color: var(--bg-deep);
+      color: var(--white);
+      padding: 40px 0 28px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--ice);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container-box header-inner">
+      <a href="#top" class="brand-left" aria-label="Dhaka Tex Trade International Home">
+        <span class="brand-logo-box">
+          <img src="DTTI_logo.png" alt="Dhaka Tex Trade International Logo" onerror="this.onerror=null;this.src='dtti.png';" />
+        </span>
+        <span class="brand-only-title">Dhaka Tex Trade International</span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <a href="#products" class="btn-white">Products</a>
+        <a href="#contact" class="btn-white-outline">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="section-pad">
+      <div class="container-box">
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+          <div class="brand-logo-box" style="width:72px;height:72px;border-radius:16px">
+            <img src="DTTI_logo.png" alt="Dhaka Tex Trade International Company Logo" onerror="this.onerror=null;this.src='dtti.png';" />
+          </div>
+          <div>
+            <h1 class="font-serif" style="margin:0;font-size:38px;color:#FFFFFF;line-height:1.1">Dhaka Tex Trade International</h1>
+            <p class="highlight-white" style="margin:6px 0 0;font-size:15px">Garments Trims, Packaging &amp; Accessories Solutions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section-pad section-alt">
+      <div class="container-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <h2 class="font-serif" style="margin:0;font-size:32px;color:#FFFFFF">Our Products</h2>
+          <span class="btn-white" style="cursor:default">All Items</span>
+        </div>
+        <div id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-pad">
+      <div class="container-box">
+        <h2 class="font-serif" style="margin:0 0 12px;font-size:32px;color:#FFFFFF">Contact</h2>
+        <p class="highlight-white" style="margin:0 0 18px;font-size:15px">Dhaka Tex Trade International</p>
+        <a href="#products" class="btn-white">Browse Products</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-box footer-bottom">
+      <p style="margin:0;color:#FFFFFF">© <span id="year"></span> Dhaka Tex Trade International. All rights reserved.</p>
+      <p style="margin:0;color:#FFFFFF">
+        Designed by
+        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" class="btn-white" style="padding:5px 14px;margin-left:6px">
+          Md. Liton Shikder
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const products = [
+      ["Elastic Thread", "Elastic Thread.png"],
+      ["Flat Drawstring a", "Flat Drawstring a.png"],
+      ["Flat Drawstring b", "Flat Drawstring b.png"],
+      ["Round Drawstring a", "Round Drawstring a.png"],
+      ["Round Drawstring b", "Round Drawstring b.png"],
+      ["Round Drawstring C", "Round Drawstring c.png"],
+      ["Round Drawstring d", "Round Drawstring d.png"],
+      ["Round Drawstring e", "Round Drawstring e.png"],
+      ["Round Drawstring f", "Round Drawstring f.png"],
+      ["Round Drawstring g", "Round Drawstring g.png"],
+      ["Round Drawstring h", "Round Drawstring h.png"],
+      ["Twill Tape a", "Twill Tape a.png"],
+      ["Twill Tape b", "Twill Tape b.png"],
+      ["Belt", "Belt.png"],
+      ["Ready Belt", "Belt (ready).png"],
+      ["Lace", "Lace.png"],
+      ["Hang Tag a", "Hang Tag a.png"],
+      ["Hang Tag b", "Hang Tag b.png"],
+      ["Main Label", "Main Label.png"],
+      ["Care Label", "Care Label.png"],
+      ["Backboard", "Backboard.png"],
+      ["Neck Board", "Neck board.png"],
+      ["Silica Gel", "Silica Gel.png"],
+      ["Packaging Gum Tape", "Packaging Gum Tape.png"],
+      ["Aluminium Foil Tape", "Aluminium Foil Tape.png"],
+      ["Masking Tape", "Masking Tape.png"],
+      ["Rexin Duct Tape", "Rexin Duch Tape.png"]
+    ];
+
+    const grid = document.getElementById("productGrid");
+
+    products.forEach(([name, file]) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const img = document.createElement("img");
+      img.src = encodeURI(file);
+      img.alt = name;
+
+      const title = document.createElement("p");
+      title.className = "card-title";
+      title.textContent = name;
+
+      card.appendChild(img);
+      card.appendChild(title);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
