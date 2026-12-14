@@ -93,4 +93,362 @@
     .brand-logo-box img {
       width: 100%;
       height: 100%;
-      object-fit:
+      object-fit: contain;
+    }
+
+    .brand-only-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    @media (min-width: 640px) {
+      .brand-only-title {
+        font-size: 27px;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* White Buttons */
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background-color: var(--white);
+      color: var(--bg-deep);
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid var(--white);
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-white:hover {
+      background-color: var(--ice);
+      transform: translateY(-1px);
+    }
+
+    /* Search & Toolbar */
+    .catalog-section {
+      padding: 36px 0 64px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 300px;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background: var(--bg-deep);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .search-box::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .search-box:focus {
+      outline: none;
+      border-color: var(--white);
+    }
+
+    /* Clean Product Card Grid */
+    #productGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background-color: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 195px;
+      background-color: var(--white);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .card-title {
+      margin: 0;
+      padding: 2px 4px 4px;
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* Image Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 20, 43, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-img-wrap {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 360px;
+    }
+
+    .modal-img-wrap img {
+      max-height: 320px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-deep);
+      color: var(--white);
+      padding: 28px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header: Left side only Logo (dtti.png) + "Dhaka Tex Trade International" -->
+  <header class="site-header">
+    <div class="container-box header-inner">
+      <a href="#top" class="brand-left" aria-label="Dhaka Tex Trade International">
+        <span class="brand-logo-box">
+          <img src="dtti.png" alt="Dhaka Tex Trade International Logo" />
+        </span>
+        <span class="brand-only-title">Dhaka Tex Trade International</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="#products" class="btn-white">Products (<span id="productCount">27</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Product Showcase -->
+  <main id="top" class="catalog-section">
+    <div id="products" class="container-box">
+      <div class="toolbar">
+        <h1 class="section-heading">Product Catalog</h1>
+        <input id="searchInput" type="search" placeholder="Search product..." class="search-box" aria-label="Search products" />
+      </div>
+
+      <div id="productGrid"></div>
+    </div>
+  </main>
+
+  <!-- Lightbox Modal for Viewing Product Image -->
+  <div id="imageModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <h2 id="modalTitle" style="margin:0 0 16px;font-size:20px;color:#FFFFFF"></h2>
+      <button id="closeModalBtn" type="button" class="btn-white">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container-box footer-bottom">
+      <p style="margin:0;color:#FFFFFF">© <span id="year"></span> Dhaka Tex Trade International. All rights reserved.</p>
+      <p style="margin:0;color:#FFFFFF">
+        Designed by
+        <a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer" class="btn-white" style="padding:5px 14px;margin-left:6px">
+          Md. Liton Shikder
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const products = [
+      ["Elastic Thread", "Elastic Thread.png"],
+      ["Flat Drawstring a", "Flat Drawstring a.png"],
+      ["Flat Drawstring b", "Flat Drawstring b.png"],
+      ["Round Drawstring a", "Round Drawstring a.png"],
+      ["Round Drawstring b", "Round Drawstring b.png"],
+      ["Round Drawstring C", "Round Drawstring c.png"],
+      ["Round Drawstring d", "Round Drawstring d.png"],
+      ["Round Drawstring e", "Round Drawstring e.png"],
+      ["Round Drawstring f", "Round Drawstring f.png"],
+      ["Round Drawstring g", "Round Drawstring g.png"],
+      ["Round Drawstring h", "Round Drawstring h.png"],
+      ["Twill Tape a", "Twill Tape a.png"],
+      ["Twill Tape b", "Twill Tape b.png"],
+      ["Belt", "Belt.png"],
+      ["Ready Belt", "Belt (ready).png"],
+      ["Lace", "Lace.png"],
+      ["Hang Tag a", "Hang Tag a.png"],
+      ["Hang Tag b", "Hang Tag b.png"],
+      ["Main Label", "Main Label.png"],
+      ["Care Label", "Care Label.png"],
+      ["Backboard", "Backboard.png"],
+      ["Neck Board", "Neck board.png"],
+      ["Silica Gel", "Silica Gel.png"],
+      ["Packaging Gum Tape", "Packaging Gum Tape.png"],
+      ["Aluminium Foil Tape", "Aluminium Foil Tape.png"],
+      ["Masking Tape", "Masking Tape.png"],
+      ["Rexin Duct Tape", "Rexin Duch Tape.png"]
+    ];
+
+    const grid = document.getElementById("productGrid");
+    const countEl = document.getElementById("productCount");
+    const searchInput = document.getElementById("searchInput");
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function renderProducts(list) {
+      grid.innerHTML = "";
+      countEl.textContent = list.length;
+
+      list.forEach(([name, file]) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "card-img-wrap";
+
+        const img = document.createElement("img");
+        img.src = encodeURI(file);
+        img.alt = name;
+        img.loading = "lazy";
+
+        const title = document.createElement("p");
+        title.className = "card-title";
+        title.textContent = name;
+
+        imgWrap.appendChild(img);
+        card.appendChild(imgWrap);
+        card.appendChild(title);
+
+        card.addEventListener("click", () => {
+          modalImg.src = encodeURI(file);
+          modalImg.alt = name;
+          modalTitle.textContent = name;
+          modal.classList.add("is-open");
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const filtered = products.filter(([name]) => name.toLowerCase().includes(q));
+      renderProducts(filtered);
+    });
+
+    closeModalBtn.addEventListener("click", () => modal.classList.remove("is-open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("is-open");
+    });
+
+    renderProducts(products);
+  </script>
+</body>
+</html>
