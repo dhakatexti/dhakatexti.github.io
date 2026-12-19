@@ -106,6 +106,9 @@ section{padding:84px 0}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .sec-head p{margin-top:14px;color:var(--muted)}
 
+.banner-sec{padding:0;line-height:0;border-bottom:1px solid var(--line);background:var(--ink)}
+.banner-sec img{width:100%;height:auto;display:block}
+
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .about p{color:var(--muted);font-size:17px}
@@ -276,6 +279,14 @@ body.drawer-open .drawer{transform:none}
   </div>
 </header>
 
+<section class="banner-sec" aria-label="DTTI banner">
+  <img src="dtti-banner.png"
+       srcset="dtti-banner.png 1600w, dtti-banner-large.png 2056w"
+       sizes="100vw" width="2056" height="765"
+       alt="Dhaka Tex Trade International banner: We want to be your partner, rather than a supplier."
+       fetchpriority="high" decoding="async">
+</section>
+
 <main id="main">
 <div id="top"></div>
 
@@ -303,6 +314,8 @@ body.drawer-open .drawer{transform:none}
   </div>
   <div class="tape" aria-hidden="true"></div>
 </section>
+
+
 
 <section id="about" class="alt">
   <div class="wrap about">
