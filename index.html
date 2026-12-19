@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Dhaka Tex Trade International","alternateName":"DTTI","url":"https://dhakatexti.github.io/","logo":"https://dhakatexti.github.io/dtti.png","description":"Supplier of garments trims, tapes, labels, tags, boards and packaging materials.","areaServed":"BD","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"}}
+{"@context":"https://schema.org","@type":"Organization","name":"Dhaka Tex Trade International","alternateName":"DTTI","url":"https://dhakatexti.github.io/","logo":"https://dhakatexti.github.io/dtti.png","description":"Supplier of garments trims, tapes, labels, tags, boards and packaging materials.","areaServed":"BD","telephone":"+8801407777213","email":"dhakatexti@outlook.com","address":{"@type":"PostalAddress","streetAddress":"10/4 Arambag, Motijheel","addressLocality":"Dhaka","postalCode":"1000","addressCountry":"BD"}}
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -395,7 +395,9 @@ body.drawer-open .drawer{transform:none}
       <h2>Request a quotation</h2>
       <p style="margin-top:14px;color:var(--muted)">Send your requirements and we will get back to you.</p>
       <ul id="contactList">
-        <li><b>Location</b>Dhaka, Bangladesh</li>
+        <li><b>Address</b><a href="https://www.google.com/maps/search/?api=1&amp;query=10%2F4%20Arambag%2C%20Motijheel%2C%20Dhaka-1000%2C%20Bangladesh" target="_blank" rel="noopener noreferrer">10/4 Arambag, Motijheel, Dhaka-1000, Bangladesh</a></li>
+        <li><b>Phone</b><a href="tel:+8801407777213">+880 1407-777213</a></li>
+        <li><b>Email</b><a href="mailto:dhakatexti@outlook.com">dhakatexti@outlook.com</a></li>
         <li><b>Facebook</b><a href="https://www.facebook.com/nawvo" target="_blank" rel="noopener noreferrer">Md. Liton Shikder</a></li>
       </ul>
     </div>
@@ -449,6 +451,9 @@ body.drawer-open .drawer{transform:none}
         <h4>Dhaka Tex Trade International</h4>
         <p style="color:var(--gold);font-weight:600">Trust but verify</p>
         <p>Garments trims, accessories and packaging items.</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=10%2F4%20Arambag%2C%20Motijheel%2C%20Dhaka-1000%2C%20Bangladesh" target="_blank" rel="noopener noreferrer">10/4 Arambag, Motijheel, Dhaka-1000, Bangladesh</a>
+        <a href="tel:+8801407777213">+880 1407-777213</a>
+        <a href="mailto:dhakatexti@outlook.com">dhakatexti@outlook.com</a>
       </div>
       <div>
         <h4>Explore</h4>
@@ -481,8 +486,8 @@ body.drawer-open .drawer{transform:none}
 const CONFIG = {
   web3formsKey: "",        // free key from web3forms.com (sends inquiries to your email)
   whatsapp: "",            // e.g. "8801XXXXXXXXX" (country code, no + or spaces)
-  email: "",               // optional: shown as a fallback "Email us" button
-  phone: ""                // optional: shown in the contact list, e.g. "+8801XXXXXXXXX"
+  email: "dhakatexti@outlook.com",   // used for the "Send by email app" fallback button
+  phone: "+8801407777213"   // contact details are written directly in the HTML
 };
 /* =========================================== */
 
@@ -629,10 +634,6 @@ addEventListener("scroll",()=>toTop.classList.toggle("show",scrollY>700),{passiv
 
 /* contact extras */
 (function(){
-  const list=$("contactList");
-  const add=(label,html)=>{const li=document.createElement("li");const b=document.createElement("b");b.textContent=label;li.appendChild(b);li.appendChild(html);list.insertBefore(li,list.firstChild)};
-  if(CONFIG.email){const a=document.createElement("a");a.href="mailto:"+CONFIG.email;a.textContent=CONFIG.email;add("Email",a)}
-  if(CONFIG.phone){const a=document.createElement("a");a.href="tel:"+CONFIG.phone.replace(/\s/g,"");a.textContent=CONFIG.phone;add("Phone",a)}
   const alt=$("altSend");
   if(CONFIG.whatsapp){const a=document.createElement("a");a.href="#";a.textContent="Send on WhatsApp";a.addEventListener("click",e=>{e.preventDefault();window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(buildText()),"_blank","noopener")});alt.appendChild(a)}
   if(CONFIG.email){const a=document.createElement("a");a.href="#";a.textContent="Send by email app";a.addEventListener("click",e=>{e.preventDefault();location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Inquiry from DTTI website")+"&body="+encodeURIComponent(buildText())});alt.appendChild(a)}
