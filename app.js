@@ -81,7 +81,7 @@ function renderProducts(){
     const on=cart.includes(p.name);
     b.setAttribute("aria-pressed",on);
     b.textContent=on?L("Added ✓","যোগ হয়েছে ✓"):L("Add to inquiry","ইনকোয়ারিতে যোগ করুন");
-    b.addEventListener("click",()=>toggle(p.name));
+    b.addEventListener("click",()=>{toggle(p.name);if(cart.includes(p.name))$("inquiryCard").scrollIntoView({behavior:"smooth",block:"start"})});
     card.append(pic,meta,b);grid.appendChild(card);
   });
 }
@@ -147,10 +147,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
 
 /* contact extras */
 (function(){
-  const alt=$("altSend");
-  if(CONFIG.whatsapp){const a=document.createElement("a");a.href="#";a.id="altWa";a.textContent="Send on WhatsApp";a.addEventListener("click",e=>{e.preventDefault();window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(buildText()),"_blank","noopener")});alt.appendChild(a)}
-  if(CONFIG.email){const a=document.createElement("a");a.href="#";a.id="altMail";a.textContent="Send by email app";a.addEventListener("click",e=>{e.preventDefault();location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Inquiry from DTTI website")+"&body="+encodeURIComponent(buildText())});alt.appendChild(a)}
-})();
+  })();
 
 /* inquiry form */
 const form=$("form"),statusEl=$("status"),sendBtn=$("send");
@@ -175,7 +172,7 @@ form.addEventListener("submit",async e=>{
   if(!name||!phone){setStatus(L("Enter your name and phone number so we can reply.","উত্তর দেওয়ার জন্য নাম ও ফোন নম্বর লিখুন।"),"err");return}
   if(email&&!/^\S+@\S+\.\S+$/.test(email)){setStatus(L("Check the email address. It looks incomplete.","ইমেইল ঠিকানাটি অসম্পূর্ণ মনে হচ্ছে।"),"err");return}
   if(!CONFIG.formEndpoint){
-    setStatus(L("Not sent yet. Please use the WhatsApp or email button.","এখনও পাঠানো হয়নি। WhatsApp বা ইমেইল বাটন ব্যবহার করুন।"),"err");return;
+    setStatus(L("Not sent yet. Please call or email us.","এখনও পাঠানো হয়নি। ফোন বা ইমেইল করুন।"),"err");return;
   }
   sendBtn.disabled=true;setStatus(L("Sending…","পাঠানো হচ্ছে…"));
   try{
@@ -185,7 +182,7 @@ form.addEventListener("submit",async e=>{
     if(res.ok){
       setStatus(L("Inquiry sent. We will contact you soon.","ইনকোয়ারি পাঠানো হয়েছে। আমরা শিগগিরই যোগাযোগ করব।"),"ok");
       form.reset();cart=[];saveCart();renderCart();renderProducts();
-    }else{setStatus(L("Could not send the inquiry. Try again, or use the WhatsApp or email button.","পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা WhatsApp বা ইমেইল বাটন ব্যবহার করুন।"),"err")}
+    }else{setStatus(L("Could not send the inquiry. Try again, or call or email us.","পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা ফোন বা ইমেইল করুন।"),"err")}
   }catch(err){
     setStatus(L("No connection. Check your internet and try again.","সংযোগ নেই। ইন্টারনেট দেখে আবার চেষ্টা করুন।"),"err");
   }finally{sendBtn.disabled=false}
@@ -224,8 +221,6 @@ function setLang(l){
   for(const [id,on] of [["langEnBtn",l==="en"],["langBnBtn",l==="bn"]])$(id).className="rounded-[9px] px-2.5 py-1.5 "+(on?"bg-sky-400 text-slate-950":"text-slate-300");
   search.placeholder=L("Search products","পণ্য খুঁজুন");
   $("message").placeholder=L("Example: Round drawstring, 6 mm, white, 20,000 pcs","যেমন: রাউন্ড ড্রস্ট্রিং, ৬ মিমি, সাদা, ২০,০০০ পিস");
-  if($("altWa"))$("altWa").textContent=L("Send on WhatsApp","WhatsApp-এ পাঠান");
-  if($("altMail"))$("altMail").textContent=L("Send by email app","ইমেইল অ্যাপে পাঠান");
   setStatus("");render();renderProducts();renderCart();
 }
 $("langEnBtn").onclick=()=>setLang("en");
