@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en" class="scroll-smooth"><head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://cdn.tailwindcss.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' https://cdn.tailwindcss.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Privacy Policy | Dhaka Tex Trade International</title>
@@ -511,7 +511,7 @@
  .tab[aria-pressed="true"] { background:#38bdf8; color:#0b1120; border-color:#38bdf8; }
  .p { display:flex; flex-direction:column; padding:8px; border-radius:1rem; border:1px solid rgba(148,163,184,.22); background:linear-gradient(155deg,#1a2742,#0a1120); box-shadow:0 4px 0 #1b2b4a,0 7px 0 #0c1426; }
  .p .pic { aspect-ratio:1/1; border-radius:.75rem; overflow:hidden; background:#fff; }
- .p .pic img { width:100%; height:100%; object-fit:cover; }
+ .p .pic img { width:100%; height:100%; object-fit:contain; }
  .p .meta { flex:1; padding:10px 4px; } .p h3 { font-size:14px; font-weight:700; color:#fff; } .p small { font-size:11px; color:#bcc8da; }
  .add { padding:9px 4px; border-radius:.7rem; border:1px solid rgba(56,189,248,.6); color:#7dd3fc; font-size:12px; font-weight:700; }
  .add[aria-pressed="true"] { background:#38bdf8; color:#0b1120; }
@@ -526,7 +526,7 @@
  .drawer { position:fixed; top:0; right:0; z-index:160; height:100%; width:min(400px,100%); display:flex; flex-direction:column; background:#0f172a; border-left:1px solid #334155; transform:translateX(100%); visibility:hidden; transition:transform .3s,visibility .3s; }
  body.drawer-open .scrim { opacity:1; pointer-events:auto; } body.drawer-open .drawer { transform:none; visibility:visible; }
  .drawer .list { flex:1; overflow:auto; padding:8px 20px; } .drawer .list li { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #1e293b; }
- .drawer .list img { width:52px; height:52px; object-fit:cover; border-radius:8px; background:#fff; } .drawer .list span { flex:1; font-size:14px; } .drawer .list .none { color:#bcc8da; }
+ .drawer .list img { width:52px; height:52px; object-fit:contain; border-radius:8px; background:#fff; } .drawer .list span { flex:1; font-size:14px; } .drawer .list .none { color:#bcc8da; }
  .drawer .list button { color:#fda4af; font-size:13px; }
  .legal h2 { margin-bottom:10px; font-size:18px; font-weight:800; color:#fff; } .legal h3 { margin:12px 0 6px; font-weight:700; color:#7dd3fc; }
  .legal p, .legal ul, .legal ol { margin-top:10px; } .legal ul { list-style:disc; padding-left:20px; } .legal ol { list-style:decimal; padding-left:20px; }
@@ -534,7 +534,8 @@
  .legal table { width:100%; border-collapse:collapse; font-size:13px; } .legal th, .legal td { border:1px solid #334155; padding:8px; text-align:left; vertical-align:top; }
  .legal .scroll { overflow-x:auto; }
  main .legal section[id] { scroll-margin-top:130px; }
- @media (min-width:1024px){ html body #rolePortrait { width:100%; height:100%; object-fit:cover; } html body .portrait-frame-inner > .cap { position:absolute; left:0; right:0; bottom:0; z-index:5; background:rgba(8,14,28,.9); } }
+ @media (min-width:1024px){ html body #roles > div:last-child { align-self:center; } html body #roles .portrait-frame-wrap, html body #roles .portrait-frame-inner { flex:none; } html body #rolePortrait { position:static; } }
+ html body #rolePortrait { width:100%; height:auto; aspect-ratio:1/1; object-fit:contain; }
  @media (max-width:1023px){ html body > header.sticky .nbk { display:block; } }
 </style></head>
 <body class="ambient-grid min-h-screen antialiased"><header class="sticky top-0 z-40"><div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
@@ -591,7 +592,7 @@
 <table>
 <thead><tr><th>Provider</th><th>Purpose</th><th>Information involved</th></tr></thead>
 <tbody>
-<tr><td>Web3Forms</td><td>Delivers inquiry form submissions to our email</td><td>The inquiry details you submit</td></tr>
+<tr><td>Formspree</td><td>Delivers inquiry form submissions to our email</td><td>The inquiry details you submit</td></tr>
 <tr><td>GitHub Pages (GitHub, Inc.)</td><td>Hosts this website</td><td>Technical data such as IP address and browser details</td></tr>
 <tr><td>Google Fonts (Google)</td><td>Loads the website fonts</td><td>IP address and browser details when the page loads</td></tr>
 <tr><td>WhatsApp, Facebook (Meta)</td><td>Optional channels if you contact us there</td><td>Whatever you send us on those platforms</td></tr>

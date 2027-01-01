@@ -2,41 +2,41 @@
 
 /* ===== SETTINGS: edit these four lines ===== */
 const CONFIG = {
-  web3formsKey: "",        // free key from web3forms.com (sends inquiries to your email)
+  formEndpoint: "https://formspree.io/f/moewpabn", // nawvo.github.io-er form
   whatsapp: "8801407777213",
-  email: "dhakatexti@outlook.com",   // used for the "Send by email app" fallback button
+  email: "nawvo@yathiqshop.com",   // used for the "Send by email app" fallback button
   phone: "+8801407777213"   // contact details are written directly in the HTML
 };
 /* =========================================== */
 
 const products = [
-  {name:"Elastic Thread",file:"Elastic Thread.png",cat:"drawstrings"},
-  {name:"Flat Drawstring a",file:"Flat Drawstring a.png",cat:"drawstrings"},
-  {name:"Flat Drawstring b",file:"Flat Drawstring b.png",cat:"drawstrings"},
-  {name:"Round Drawstring a",file:"Round Drawstring a.png",cat:"drawstrings"},
-  {name:"Round Drawstring b",file:"Round Drawstring b.png",cat:"drawstrings"},
-  {name:"Round Drawstring c",file:"Round Drawstring c.png",cat:"drawstrings"},
-  {name:"Round Drawstring d",file:"Round Drawstring d.png",cat:"drawstrings"},
-  {name:"Round Drawstring e",file:"Round Drawstring e.png",cat:"drawstrings"},
-  {name:"Round Drawstring f",file:"Round Drawstring f.png",cat:"drawstrings"},
-  {name:"Round Drawstring g",file:"Round Drawstring g.png",cat:"drawstrings"},
-  {name:"Round Drawstring h",file:"Round Drawstring h.png",cat:"drawstrings"},
-  {name:"Twill Tape a",file:"Twill Tape a.png",cat:"tapes"},
-  {name:"Twill Tape b",file:"Twill Tape b.png",cat:"tapes"},
-  {name:"Belt",file:"Belt.png",cat:"tapes"},
-  {name:"Belt (ready)",file:"Belt (ready).png",cat:"tapes"},
-  {name:"Lace",file:"Lace.png",cat:"tapes"},
-  {name:"Hang Tag a",file:"Hang Tag a.png",cat:"labels"},
-  {name:"Hang tag b",file:"Hang tag b.png",cat:"labels"},
-  {name:"Main Label",file:"Main Label.png",cat:"labels"},
-  {name:"Care Label",file:"Care Label.png",cat:"labels"},
-  {name:"Backboard",file:"Backboard.png",cat:"labels"},
-  {name:"Neck board",file:"Neck board.png",cat:"labels"},
-  {name:"Silica Gel",file:"Silica Gel.png",cat:"packaging"},
-  {name:"Packaging Gum Tape",file:"Packaging Gum Tape.png",cat:"packaging"},
-  {name:"Aluminium Foil Tape",file:"Aluminium Foil Tape.png",cat:"packaging"},
-  {name:"Masking Tape",file:"Masking Tape.png",cat:"packaging"},
-  {name:"Rexin Duct Tape",file:"Rexin Duch Tape.png",cat:"packaging"}
+  {name:"Elastic Thread",file:"img/Elastic Thread.webp",cat:"drawstrings"},
+  {name:"Flat Drawstring a",file:"img/Flat Drawstring a.webp",cat:"drawstrings"},
+  {name:"Flat Drawstring b",file:"img/Flat Drawstring b.webp",cat:"drawstrings"},
+  {name:"Round Drawstring a",file:"img/Round Drawstring a.webp",cat:"drawstrings"},
+  {name:"Round Drawstring b",file:"img/Round Drawstring b.webp",cat:"drawstrings"},
+  {name:"Round Drawstring c",file:"img/Round Drawstring c.webp",cat:"drawstrings"},
+  {name:"Round Drawstring d",file:"img/Round Drawstring d.webp",cat:"drawstrings"},
+  {name:"Round Drawstring e",file:"img/Round Drawstring e.webp",cat:"drawstrings"},
+  {name:"Round Drawstring f",file:"img/Round Drawstring f.webp",cat:"drawstrings"},
+  {name:"Round Drawstring g",file:"img/Round Drawstring g.webp",cat:"drawstrings"},
+  {name:"Round Drawstring h",file:"img/Round Drawstring h.webp",cat:"drawstrings"},
+  {name:"Twill Tape a",file:"img/Twill Tape a.webp",cat:"tapes"},
+  {name:"Twill Tape b",file:"img/Twill Tape b.webp",cat:"tapes"},
+  {name:"Belt",file:"img/Belt.webp",cat:"tapes"},
+  {name:"Belt (ready)",file:"img/Belt (ready).webp",cat:"tapes"},
+  {name:"Lace",file:"img/Lace.webp",cat:"tapes"},
+  {name:"Hang Tag a",file:"img/Hang Tag a.webp",cat:"labels"},
+  {name:"Hang tag b",file:"img/Hang tag b.webp",cat:"labels"},
+  {name:"Main Label",file:"img/Main Label.webp",cat:"labels"},
+  {name:"Care Label",file:"img/Care Label.webp",cat:"labels"},
+  {name:"Backboard",file:"img/Backboard.webp",cat:"labels"},
+  {name:"Neck board",file:"img/Neck board.webp",cat:"labels"},
+  {name:"Silica Gel",file:"img/Silica Gel.webp",cat:"packaging"},
+  {name:"Packaging Gum Tape",file:"img/Packaging Gum Tape.webp",cat:"packaging"},
+  {name:"Aluminium Foil Tape",file:"img/Aluminium Foil Tape.webp",cat:"packaging"},
+  {name:"Masking Tape",file:"img/Masking Tape.webp",cat:"packaging"},
+  {name:"Rexin Duct Tape",file:"img/Rexin Duch Tape.webp",cat:"packaging"}
 ];
 const catNamesBn={drawstrings:"ড্রস্ট্রিং ও ইলাস্টিক",tapes:"টেপ, বেল্ট ও লেস",labels:"লেবেল, ট্যাগ ও বোর্ড",packaging:"প্যাকেজিং"};
 let lang="en";
@@ -174,37 +174,27 @@ form.addEventListener("submit",async e=>{
   const name=form.elements.name.value.trim(),phone=form.elements.phone.value.trim(),email=form.elements.email.value.trim();
   if(!name||!phone){setStatus(L("Enter your name and phone number so we can reply.","উত্তর দেওয়ার জন্য নাম ও ফোন নম্বর লিখুন।"),"err");return}
   if(email&&!/^\S+@\S+\.\S+$/.test(email)){setStatus(L("Check the email address. It looks incomplete.","ইমেইল ঠিকানাটি অসম্পূর্ণ মনে হচ্ছে।"),"err");return}
-  if(!CONFIG.web3formsKey){
+  if(!CONFIG.formEndpoint){
     setStatus(L("Not sent yet. Please use the WhatsApp or email button.","এখনও পাঠানো হয়নি। WhatsApp বা ইমেইল বাটন ব্যবহার করুন।"),"err");return;
   }
-  sendBtn.disabled=true;setStatus("Sending…");
+  sendBtn.disabled=true;setStatus(L("Sending…","পাঠানো হচ্ছে…"));
   try{
-    const res=await fetch("https://api.web3forms.com/submit",{
-      method:"POST",
-      headers:{"Content-Type":"application/json",Accept:"application/json"},
-      body:JSON.stringify({
-        access_key:CONFIG.web3formsKey,
-        subject:"New inquiry from DTTI website",
-        from_name:"DTTI Website",
-        name,company:form.elements.company.value.trim(),phone,email,
-        products:cart.join(", ")||"-",
-        message:form.elements.message.value.trim()||"-"
-      })
-    });
-    const data=await res.json();
-    if(data.success){
-      setStatus("Inquiry sent. We will contact you soon.","ok");
+    const data={_subject:"New inquiry from DTTI website",name,company:form.elements.company.value.trim(),phone,products:cart.join(", ")||"-",message:form.elements.message.value.trim()||"-"};
+    if(email)data.email=email;
+    const res=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
+    if(res.ok){
+      setStatus(L("Inquiry sent. We will contact you soon.","ইনকোয়ারি পাঠানো হয়েছে। আমরা শিগগিরই যোগাযোগ করব।"),"ok");
       form.reset();cart=[];saveCart();renderCart();renderProducts();
-    }else{setStatus("Could not send the inquiry. Try again, or use the WhatsApp or email button.","err")}
+    }else{setStatus(L("Could not send the inquiry. Try again, or use the WhatsApp or email button.","পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা WhatsApp বা ইমেইল বাটন ব্যবহার করুন।"),"err")}
   }catch(err){
-    setStatus("No connection. Check your internet and try again.","err");
+    setStatus(L("No connection. Check your internet and try again.","সংযোগ নেই। ইন্টারনেট দেখে আবার চেষ্টা করুন।"),"err");
   }finally{sendBtn.disabled=false}
 });
 
 
 
 /* ===== Hero rotation, language ===== */
-const ROLES=[{"t": ["Drawstrings & elastic", "ড্রস্ট্রিং ও ইলাস্টিক"], "s": ["Drawstrings in flat and round styles, and elastic thread.", "ফ্ল্যাট ও রাউন্ড ড্রস্ট্রিং এবং ইলাস্টিক থ্রেড।"], "imgs": [["Round Drawstring a", "Round Drawstring a.png"], ["Round Drawstring d", "Round Drawstring d.png"], ["Flat Drawstring b", "Flat Drawstring b.png"], ["Elastic Thread", "Elastic Thread.png"]]}, {"t": ["Tapes, belts & lace", "টেপ, বেল্ট ও লেস"], "s": ["Twill tape, belts, ready belts and lace.", "টুইল টেপ, বেল্ট, রেডি বেল্ট ও লেস।"], "imgs": [["Twill Tape a", "Twill Tape a.png"], ["Belt (ready)", "Belt (ready).png"], ["Lace", "Lace.png"], ["Twill Tape b", "Twill Tape b.png"]]}, {"t": ["Labels, tags & boards", "লেবেল, ট্যাগ ও বোর্ড"], "s": ["Main and care labels, hang tags, backboards and neck boards.", "মেইন ও কেয়ার লেবেল, হ্যাং ট্যাগ, ব্যাকবোর্ড ও নেক বোর্ড।"], "imgs": [["Hang Tag a", "Hang Tag a.png"], ["Main Label", "Main Label.png"], ["Neck board", "Neck board.png"], ["Care Label", "Care Label.png"]]}, {"t": ["Packaging", "প্যাকেজিং"], "s": ["Silica gel, gum tape, foil tape, masking and duct tape.", "সিলিকা জেল, গাম টেপ, ফয়েল টেপ, মাস্কিং ও ডাক্ট টেপ।"], "imgs": [["Silica Gel", "Silica Gel.png"], ["Packaging Gum Tape", "Packaging Gum Tape.png"], ["Aluminium Foil Tape", "Aluminium Foil Tape.png"], ["Masking Tape", "Masking Tape.png"]]}];
+const ROLES=[{"t": ["Drawstrings & elastic", "ড্রস্ট্রিং ও ইলাস্টিক"], "s": ["Drawstrings in flat and round styles, and elastic thread.", "ফ্ল্যাট ও রাউন্ড ড্রস্ট্রিং এবং ইলাস্টিক থ্রেড।"], "imgs": [["Round Drawstring a", "img/Round Drawstring a.webp"], ["Round Drawstring d", "img/Round Drawstring d.webp"], ["Flat Drawstring b", "img/Flat Drawstring b.webp"], ["Elastic Thread", "img/Elastic Thread.webp"]]}, {"t": ["Tapes, belts & lace", "টেপ, বেল্ট ও লেস"], "s": ["Twill tape, belts, ready belts and lace.", "টুইল টেপ, বেল্ট, রেডি বেল্ট ও লেস।"], "imgs": [["Twill Tape a", "img/Twill Tape a.webp"], ["Belt (ready)", "img/Belt (ready).webp"], ["Lace", "img/Lace.webp"], ["Twill Tape b", "img/Twill Tape b.webp"]]}, {"t": ["Labels, tags & boards", "লেবেল, ট্যাগ ও বোর্ড"], "s": ["Main and care labels, hang tags, backboards and neck boards.", "মেইন ও কেয়ার লেবেল, হ্যাং ট্যাগ, ব্যাকবোর্ড ও নেক বোর্ড।"], "imgs": [["Hang Tag a", "img/Hang Tag a.webp"], ["Main Label", "img/Main Label.webp"], ["Neck board", "img/Neck board.webp"], ["Care Label", "img/Care Label.webp"]]}, {"t": ["Packaging", "প্যাকেজিং"], "s": ["Silica gel, gum tape, foil tape, masking and duct tape.", "সিলিকা জেল, গাম টেপ, ফয়েল টেপ, মাস্কিং ও ডাক্ট টেপ।"], "imgs": [["Silica Gel", "img/Silica Gel.webp"], ["Packaging Gum Tape", "img/Packaging Gum Tape.webp"], ["Aluminium Foil Tape", "img/Aluminium Foil Tape.webp"], ["Masking Tape", "img/Masking Tape.webp"]]}];
 let role=0,turn=0,playing=true,timer=null;
 const poster=$("rolePortrait"),bar=$("roleProgressBar");
 const n=()=>lang==="bn"?1:0;
