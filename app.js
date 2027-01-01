@@ -139,7 +139,7 @@ search.addEventListener("input",renderProducts);
 /* drawer */
 const openDrawer=()=>{document.body.classList.add("drawer-open");$("drawer").setAttribute("aria-hidden","false");$("closeCart").focus()};
 const closeDrawer=()=>{document.body.classList.remove("drawer-open");$("drawer").setAttribute("aria-hidden","true")};
-$("openCart").addEventListener("click",openDrawer);
+
 $("closeCart").addEventListener("click",closeDrawer);
 $("scrim").addEventListener("click",closeDrawer);
 $("toForm").addEventListener("click",closeDrawer);
